@@ -29,7 +29,7 @@ jobs:
       # the tests need that and two files beside it, which is all '--no-deps'
       # installs. From PartCAD's development branch until the release that has it.
       - run: >-
-          pip install --no-deps "partcad>=0.10.148" ||
+          pip install --no-deps "partcad>=0.10.149" ||
           pip install --no-deps "partcad @ git+https://github.com/partcad/partcad@devel"
       - run: pytest -q
 

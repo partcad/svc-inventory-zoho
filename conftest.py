@@ -45,7 +45,7 @@ def _wrappers():
 _PATH = os.path.abspath(_wrappers())
 if not os.path.exists(os.path.join(_PATH, "plugin_inventory.py")):
     raise RuntimeError(
-        "PartCAD's plugin_inventory.py is not in %s: install partcad 0.10.148 or newer, or set PARTCAD_WRAPPERS" % _PATH
+        "PartCAD's plugin_inventory.py is not in %s: install partcad 0.10.149 or newer, or set PARTCAD_WRAPPERS" % _PATH
     )
 if _PATH not in sys.path:
     sys.path.insert(0, _PATH)

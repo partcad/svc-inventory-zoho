@@ -17,7 +17,7 @@ desc: |
 url: https://www.zoho.com/inventory/
 
 # The first PartCAD with 'partcad_inventory', which this is built on.
-partcad: ">=0.10.148"
+partcad: ">=0.10.149"
 
 manufacturable: false
 

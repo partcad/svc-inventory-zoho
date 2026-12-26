@@ -8,7 +8,7 @@ made for `//pub/svc/inventory/zoho` in the public index:
 * **`:purchasing`** is the vendors Zoho Inventory knows, at the prices it has for them. An order is a
   purchase order in Zoho Inventory, left for you to review and send.
 
-Both are one script, `zoho.py`, over [Zoho Inventory's API](https://www.zoho.com/inventory/api/v1/). They need PartCAD 0.10.148 or
+Both are one script, `zoho.py`, over [Zoho Inventory's API](https://www.zoho.com/inventory/api/v1/). They need PartCAD 0.10.149 or
 newer.
 
 ## Setting it up
