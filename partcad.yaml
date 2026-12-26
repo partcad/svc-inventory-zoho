@@ -1,0 +1,144 @@
+# PartCAD package: Zoho Inventory, as two suppliers.
+#
+# Published as //pub/svc/inventory/zoho. 'stock' is what Zoho Inventory has on the shelf:
+# a part comes from there when enough of it is there and free. 'purchasing' is
+# the vendors Zoho Inventory buys from, at the prices it has for them, and an order is a
+# purchase order in Zoho Inventory. Both are one script, zoho.py, told apart by 'role',
+# asking Zoho Inventory's API with credentials of the user's own. What they answer PartCAD
+# is worked out by PartCAD's toolkit for inventory systems, 'partcad_inventory'.
+# See the README.
+name: //pub/svc/inventory/zoho
+
+desc: |
+  Zoho Inventory as a supplier: parts already on your shelves are found there first,
+  counted as free or at the cost Zoho Inventory has for them, and taken out of stock (an inventory adjustment)
+  when you order; and what is not on them is quoted at your vendors' prices in
+  Zoho Inventory, and ordered as a purchase order there.
+url: https://www.zoho.com/inventory/
+
+# The first PartCAD with 'partcad_inventory', which this is built on.
+partcad: ">=0.10.148"
+
+manufacturable: false
+
+docs:
+  name: Zoho Inventory for PartCAD
+  usage: |
+    ```shell
+    pc login //pub/svc/inventory/zoho:stock
+    pc supply find --provider //pub/svc/inventory/zoho:stock :my-part#10
+    pc supply quote --provider //pub/svc/inventory/zoho:purchasing :my-part#10
+    ```
+
+suppliers:
+  stock:
+  purchasing:
+
+providers:
+  stock:
+    type: store
+    path: zoho.py
+    desc: What Zoho Inventory has in stock. Has a part only when enough of it is there and free.
+    parameters:
+      role:
+        type: string
+        enum: [stock]
+        default: stock
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Where you open Zoho Inventory, such as https://inventory.zoho.com or https://inventory.zoho.eu. Set by
+          'pc login', or ZOHO_INVENTORY_URL.
+      client_id:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The Client ID of a Self Client of yours. Set by 'pc login', or ZOHO_CLIENT_ID.
+      client_secret:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Its Client Secret. Set by 'pc login', or ZOHO_CLIENT_SECRET. Never set it in a package.
+      refresh_token:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          A refresh token of that client. Set by 'pc login', or ZOHO_REFRESH_TOKEN. Never set it in a
+          package.
+      organization:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The organization, by its name or number. The default one of your Zoho account unless said.
+      location:
+        type: string
+        default: ""
+        desc: >-
+          Take from here alone: a location, by its name. Anywhere
+          unless said.
+      useCost:
+        type: bool
+        default: false
+        desc: >-
+          Count what is taken at the cost Zoho Inventory has for it, rather than as free
+          (0.00). A part Zoho Inventory has no cost for has no price then.
+      currency:
+        type: string
+        default: ""
+        desc: What to say 0.00 in, such as EUR. Your own currency unless said.
+
+  purchasing:
+    type: store
+    path: zoho.py
+    desc: The vendors Zoho Inventory knows, at the prices it has for them. An order is a purchase order in Zoho Inventory.
+    parameters:
+      role:
+        type: string
+        enum: [purchasing]
+        default: purchasing
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Where you open Zoho Inventory, such as https://inventory.zoho.com or https://inventory.zoho.eu. Set by
+          'pc login', or ZOHO_INVENTORY_URL.
+      client_id:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The Client ID of a Self Client of yours. Set by 'pc login', or ZOHO_CLIENT_ID.
+      client_secret:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Its Client Secret. Set by 'pc login', or ZOHO_CLIENT_SECRET. Never set it in a package.
+      refresh_token:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          A refresh token of that client. Set by 'pc login', or ZOHO_REFRESH_TOKEN. Never set it in a
+          package.
+      organization:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The organization, by its name or number. The default one of your Zoho account unless said.
+      placeOrders:
+        type: bool
+        default: false
+        desc: >-
+          Place the purchase orders 'pc supply order' makes. Left as drafts, for
+          you to review and send, unless said.
