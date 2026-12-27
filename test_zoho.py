@@ -355,6 +355,26 @@ def test_no_more_than_was_agreed_to(ask, zoho, cart):
 # --- how Zoho is asked ---
 
 
+def test_open(opened, zoho, system):
+    for parameters in (STOCK, BUY):
+        assert opened(parameters) == {"url": "https://inventory.zoho.eu/app"}
+    assert system.asked == []  # nobody has to be asked for that
+    assert opened(STOCK, vendor="mcmaster", sku="91290A113") == {
+        "url": "https://inventory.zoho.eu/app/10#/inventory/items/i1",
+        "message": "mcmaster 91290A113 is SCR-M3-8 in Zoho Inventory",
+    }
+    said = opened(STOCK, vendor="mcmaster", sku="nope")
+    assert said["url"] == "https://inventory.zoho.eu/app" and "nope" in said["message"]
+
+
+def test_open_wants_to_know_which_zoho_for_the_whole_and_a_client_for_an_item(opened, zoho):
+    canada = dict(STOCK, url="https://inventory.zohocloud.ca", refresh_token="")
+    assert opened(canada) == {"url": "https://inventory.zohocloud.ca/app"}
+    assert "pc login" in opened(canada, vendor="zoho", sku="FREE-1")["login"]
+    # Each of its data centers is a Zoho of its own: not to be guessed.
+    assert "pc login" in opened(dict(STOCK, url=""))["login"]
+
+
 def test_requests_are_few(ask, zoho, system):
     """The list of items is read once, whatever is asked of it, and an access token is asked for once."""
     zoho.per_page = 2
