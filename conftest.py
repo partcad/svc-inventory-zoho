@@ -149,6 +149,13 @@ def ask(system):
 
 
 @pytest.fixture
+def pieces():
+    """Skips on a PartCAD older than the one that asks a supplier how many there are when there are too few."""
+    if not hasattr(plugin_inventory.Line, "pieces_in"):
+        pytest.skip("this PartCAD takes all of a part from one supplier: 0.10.155 is the first that does not")
+
+
+@pytest.fixture
 def opened(system):
     """What 'open' answers, asked the way 'pc supply open' has PartCAD ask it: opened(parameters, vendor=..., sku=...)."""
     if not hasattr(plugin_inventory.Inventory, "open"):

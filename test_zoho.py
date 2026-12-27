@@ -212,6 +212,24 @@ def test_avail(ask, zoho, vendor, sku, count, available):
     assert said["available"] is available, said
 
 
+@pytest.mark.usefixtures("pieces")
+@pytest.mark.parametrize(
+    "vendor, sku, count, there",
+    [
+        ("mcmaster", "91290A113", 51, 50),  # not as many
+        ("mcmaster", "91290A113", 50, 50),  # enough
+        ("zoho", "91290A113", 1, 0),  # not Zoho's SKU for it
+        ("zoho", "SN-1", 1, 0),  # which one to take is for a person to say
+    ],
+)
+def test_too_few_are_said_how_many_there_are(ask, zoho, cart, vendor, sku, count, there):
+    said = ask("avail", STOCK, vendor=vendor, sku=sku, count=count)
+    assert (said["available"], said["pieces"]) == (count <= there, there), said
+    if there:
+        # And those can be had: the rest is the next supplier's.
+        assert ask("quote", STOCK, cart=cart((vendor, sku, there, 1)))["price"] == 0
+
+
 def test_a_location_holds_only_its_own(ask, zoho):
     here = dict(STOCK, location="garage")
     assert ask("avail", here, vendor="mcmaster", sku="91290A113", count=40)["available"]
