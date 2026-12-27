@@ -172,8 +172,12 @@ class Zoho(i.Inventory):
         query["organization_id"] = self.organization["organization_id"]
         return path + "?" + urllib.parse.urlencode(query)
 
+    def home(self):
+        """Zoho Inventory, in the data center of the user's. Nothing while nobody has said which that is."""
+        return self.base and self.server("inventory") + "/app"
+
     def page(self, kind, id):
-        """Where a purchase order is seen."""
+        """Where an item or a purchase order is seen."""
         return "%s/app/%s#/%s/%s" % (self.server("inventory"), self.organization["organization_id"], kind, id)
 
     # -- which item it is --
@@ -201,7 +205,8 @@ class Zoho(i.Inventory):
 
     def item(self, id):
         row = self.read(self.path("/items/" + id), "an item")["item"]
-        return i.Item(id, row.get("sku") or row.get("name"), row.get("name"), row=row)
+        number, name = row.get("sku") or row.get("name"), row.get("name")
+        return i.Item(id, number, name, self.page("inventory/items", id), row=row)
 
     def find_items(self, line):
         rows = self.catalogue()
@@ -409,5 +414,5 @@ class Zoho(i.Inventory):
 
 
 # Last, so that everything above is defined when PartCAD runs this.
-if __name__ in ("login", "avail", "quote", "caps", "order"):
+if __name__ in ("login", "avail", "quote", "caps", "order", "open"):
     output = i.serve(Zoho)

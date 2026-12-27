@@ -73,6 +73,14 @@ A part is looked up by the `vendor` and `sku` it declares:
 ordered once: what it made is looked for by its marker, and a second order of the same quote is
 refused.
 
+```shell
+pc supply open -p zoho:stock :my-robot
+```
+
+opens the item in Zoho Inventory, in the browser `pc login` uses. **Find in...** on a part in
+PartCAD's editor extension does the same. Without a part, or with one Zoho Inventory does not
+have, its first page opens. This needs a PartCAD newer than 0.10.152.
+
 ## Settings
 
 Enrich a provider in your package, and list that one among its suppliers:
@@ -120,8 +128,9 @@ the provider, the one `pc login` said.
 make were held to Zoho's own OpenAPI description. They differ from it in two things: the lists
 of adjustments and purchase orders are asked for newest first, which it does not mention for
 those two, and a purchase order is made without a number, which it says is required and Zoho's
-settings generate unless told otherwise. Try it on an organization of no consequence first, and
-say what you find.
+settings generate unless told otherwise. The address of an item's page, which `pc supply open`
+opens, is not in that description and has not been tried. Try it all on an organization of no
+consequence first, and say what you find.
 
 ## Tests
 

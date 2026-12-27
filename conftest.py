@@ -149,6 +149,14 @@ def ask(system):
 
 
 @pytest.fixture
+def opened(system):
+    """What 'open' answers, asked the way 'pc supply open' has PartCAD ask it: opened(parameters, vendor=..., sku=...)."""
+    if not hasattr(plugin_inventory.Inventory, "open"):
+        pytest.skip("the PartCAD these tests run beside has no 'pc supply open': it never asks")
+    return lambda parameters, **item: _run("open", parameters, **{"vendor": None, "sku": None, **item})
+
+
+@pytest.fixture
 def cart():
     """A cart as PartCAD puts one together, of (vendor, sku, how many parts, how many of them to a SKU)."""
 
