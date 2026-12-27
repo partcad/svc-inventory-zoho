@@ -79,7 +79,7 @@ pc supply open -p zoho:stock :my-robot
 
 opens the item in Zoho Inventory, in the browser `pc login` uses. **Find in...** on a part in
 PartCAD's editor extension does the same. Without a part, or with one Zoho Inventory does not
-have, its first page opens. This needs a PartCAD newer than 0.10.152.
+have, its first page opens. This needs a PartCAD that has `pc supply open`.
 
 ## Settings
 
