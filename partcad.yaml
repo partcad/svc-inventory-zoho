@@ -1,7 +1,7 @@
 # PartCAD package: Zoho Inventory, as two suppliers.
 #
 # Published as //pub/svc/inventory/zoho. 'stock' is what Zoho Inventory has on the shelf:
-# a part comes from there when enough of it is there and free. 'purchasing' is
+# parts come from there first, as many as are there and free. 'purchasing' is
 # the vendors Zoho Inventory buys from, at the prices it has for them, and an order is a
 # purchase order in Zoho Inventory. Both are one script, zoho.py, told apart by 'role',
 # asking Zoho Inventory's API with credentials of the user's own. What they answer PartCAD
@@ -38,7 +38,7 @@ providers:
   stock:
     type: store
     path: zoho.py
-    desc: What Zoho Inventory has in stock. Has a part only when enough of it is there and free.
+    desc: What Zoho Inventory has in stock. Supplies as many as are there and free; the rest is bought.
     parameters:
       role:
         type: string
